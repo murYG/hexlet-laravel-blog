@@ -23,6 +23,10 @@ Route::get('/', function () {
 Route::get('about', [PageController::class, 'about'])->name('page.about');
 Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
 
+Route::get('articles/create', [ArticleController::class, 'create'])
+  ->name('articles.create');
+Route::post('articles', [ArticleController::class, 'store'])
+  ->name('articles.store');
 # id – параметр, который зависит от конкретной статьи
 # Фигурные скобки нужны для описания параметров маршрута
 Route::get('articles/{id}', [ArticleController::class, 'show'])
