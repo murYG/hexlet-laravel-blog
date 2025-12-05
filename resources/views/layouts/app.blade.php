@@ -10,6 +10,16 @@
         <script src="{{ asset('js/app.js') }}"></script>
     </head>
     <body>
+	@if(Session::has('success'))
+		<p class="alert {{ Session::get('alert-class', 'alert-success') }}">
+			{{ Session::get('success') }}
+		</p>
+	@endif
+	@if(Session::has('error'))
+		<p class="alert {{ Session::get('alert-class', 'alert-error') }}">
+			{{ Session::get('error') }}
+		</p>
+	@endif
         <div class="container mt-4">
             <h1>@yield('header')</h1>
             <div>

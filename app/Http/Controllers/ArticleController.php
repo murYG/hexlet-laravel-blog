@@ -36,7 +36,7 @@ class ArticleController extends Controller
         // Иначе возвращаются данные формы
         $data = $request->validate([
             'name' => 'required|unique:articles',
-            'body' => 'required|min:1000',
+            'body' => 'required|min:100',
         ]);
 
         $article = new Article();
@@ -49,4 +49,27 @@ class ArticleController extends Controller
         return redirect()
             ->route('articles.index');
     }
+	
+	public function edit($id)
+	{
+		$article = Article::findOrFail($id);
+		return view('article.edit', compact('article'));
+	}
+	
+	public function update(Request $request, $id)
+	{
+		$article = Article::findOrFail($id);
+		$data = $request->validate([
+			// У обновления немного измененная валидация
+			// В проверку уникальности добавляется название поля и id текущего объекта
+			// Если этого не сделать, Laravel будет ругаться, что имя уже существует
+			'name' => "required|unique:articles,name,{$article->id}",
+			'body' => 'required|min:100',
+		]);
+
+		$article->fill($data);
+		$article->save();
+		return redirect()
+			->route('articles.index')->with('success', 'Статья обновлена');
+	}
 }
